@@ -1,26 +1,26 @@
 # Introduction
 
-Zion SKR SDK uses several cloud services, including Firebase from Google and OneDrive from Microsoft to help user exchange their public keys, encrypted partial seeds and store their trusted contacts. Below is a simple architecture descibe how those cloud functions work.
+Zion SKR SDK uses several cloud services—including Firebase from Google and OneDrive from Microsoft—to allow users exchange their public keys, encrypted partial seeds, as well as store their trusted contacts. Below is a simple architecture to describe how these cloud functions work.
 
 <img src="https://user-images.githubusercontent.com/7049570/61018969-1f47d280-a3cb-11e9-8006-1867fcb6b4f1.jpg">
 
-# 1. Add Firebase project for your apps
+# 1. Add Firebase project to your apps
 
-## 1.1 Create a new Firebase project in firebase console
+## 1.1 Create a new Firebase project in Firebase console
 
-Go to [firebase console](https://console.firebase.google.com/), click **Create a project** and fill in your project name to generate a new firebase project.
+Go to [Firebase console](https://console.firebase.google.com/), click **Create a project** and fill in your project name to generate a new Firebase project.
 
-Note: When you create a new project in Firebase, it will generate a project in Google Cloud Platform (GCP) automatically.
+Note: When you create a new project in Firebase, it will automatically generate a Google Cloud Platform (GCP) project.
 
 <img src="https://user-images.githubusercontent.com/7049570/60174921-c01f8500-9844-11e9-9714-a5228711a7f5.png" width="800">
 
 ## 1.2 Register your apps with Firebase
 
-Click setting icon on the right side of **Project Overview** and choose **Project settings**
+Click the Settings icon on the right side of **Project Overview** and choose **Project settings**
 
 <img src="https://user-images.githubusercontent.com/7049570/60231965-b2621200-98cd-11e9-9202-dbd0db079bc9.jpg" width="800">
 
-Click Android icon in **Your apps** section and fill in **Android package name**.
+Click the Android icon in the **Your apps** section and fill in **Android package name**.
 
 | Field  | Description |
 | :------| :------------------- |
@@ -28,7 +28,7 @@ Click Android icon in **Your apps** section and fill in **Android package name**
 
 <img src="https://user-images.githubusercontent.com/7049570/60175018-f78e3180-9844-11e9-8836-2c8c488d76d5.png" width="400">
 
-## 1.3 Add SHA certificate fingerprintes in your Android apps
+## 1.3 Add SHA certificate fingerprints to your Android apps
 
 | Type   | Description          |
 | :------| :------------------- |
@@ -85,21 +85,21 @@ Click **Add fingerprint** to add SHA-1 and SHA-256 certificate fingerprints.
 
 <img src="https://user-images.githubusercontent.com/7049570/60175141-48058f00-9845-11e9-85aa-c861f46cb10b.png" width="800">
 
-Note: SHA-1 and SHA-256 certificate fingerprints will add in your GCP project automatically when you add them in firebase project.
+Note: SHA-1 and SHA-256 certificate fingerprints will be added to your GCP project automatically when you add them to the Firebase project.
 
-## 1.4 Add Firebase configurations in your Android porject
+## 1.4 Add Firebase configurations in your Android project
 
-Download **google-services.json** and add the file into the module (app-level) directory of your app (project_name/app/).
+Download **google-services.json** and add the file to the module (app-level) directory of your app (project_name/app/).
 
 Example: 
 
 <img src="https://user-images.githubusercontent.com/7049570/60175172-581d6e80-9845-11e9-9ede-d31409f21f6d.png">
 
-## 1.4.1 Add the google-services plugin and dependencies in gradle file
+## 1.4.1 Adding the google-services plugin and dependencies in Gradle file
 
-To enable firebase products, add the google-services plugin to your Gradle files. 
+To enable Firebase products, add the google-services plugin to your Gradle files. 
 
-(1) Include the Google Services plugin in project-level gradle (build.gradle) file
+(1) Include the Google Services plugin in project-level Gradle (build.gradle) file
 
 Example:
 
@@ -124,7 +124,7 @@ buildscript {
 } 
 ```
 
-(2) Include the Googel Play Services plugin in your module (app-level) Gradle file (app/build.gradle)
+(2) Include the Google Play Services plugin in your module (app-level) Gradle file (app/build.gradle)
 
 Example:
 
@@ -143,41 +143,41 @@ android {
 
 [Firebase Cloud Messaging (FCM)](https://firebase.google.com/docs/cloud-messaging) is a cross-platform messaging solution that lets you reliably deliver messages at no cost.
 
-The server side of Firebase Cloud Messaging consists of [two components](https://firebase.google.com/docs/cloud-messaging/server): the FCM backend server and your app server or other trusted server environment. 
+The server side of Firebase Cloud Messaging consists of [two components](https://firebase.google.com/docs/cloud-messaging/server): the FCM backend server and either your app server or other trusted server environment. 
 
-## 2.1 How Zion-SKR-SDK send message
+## 2.1 How Zion-SKR-SDK sends messages
 
-In Zion-SKR-SDK, we use FCM backend server and Firebase Cloud Function as FCM server side. Below is a simple example describe how Zion-SKR-SDK send message:
+In Zion-SKR-SDK, we use FCM backend server and Firebase Cloud Function for server-side FCM. Below is a simple example to describe how Zion-SKR-SDK sends messages:
 
 <img src="https://user-images.githubusercontent.com/7049570/60228844-98710100-98c6-11e9-99c7-85cac1cb3cd0.jpg">
 
 Sender (Amy) → Firebase Cloud Function → FCM server → Receiver (Bob) 
 
-(1) Function triggers on writes to the Realtime Database when Amy’s device send message.
+(1) Function triggers on writes to the Realtime Database when Amy’s device sends a message.
 
-(2) Function compose the message to send via FCM.
+(2) Function composes a message to send via FCM.
 
-(3) FCM send message to Bob's device.
+(3) FCM sends message to Bob's device.
 
-## 2.2 Set up iOS app configuration
+## 2.2 Setting up iOS app configuration
 
-The Firebase Cloud Messaging APNs interface uses the Apple Push Notification service (APNs) to send messages to iOS app, and Android does not require specific setting.
+The Firebase Cloud Messaging APNs interface uses the Apple Push Notification service (APNs) to send messages to iOS apps, and Android does not require specific setting.
 
-(1) In Firebase console, click **Project setting** and select **CLOUD MESSAGING** tab.
+(1) In the Firebase console, click **Project setting** and select **CLOUD MESSAGING** tab.
 
 (2) Upload your APNs authentication key to Firebase. If you don't already have an APNs authentication key, see [Configuring APNs with FCM](https://firebase.google.com/docs/cloud-messaging/ios/certs).
 
 <img src="https://user-images.githubusercontent.com/7049570/60257138-75b20d00-9905-11e9-99e5-f8ce6f6542db.jpg">
 
-## 2.3 How to test
+## 2.3 Testing
 
-In firebase console, click **Cloud Messaging** section on the left.
+In the Firebase console, click **Cloud Messaging** section on the left.
 
 You can send notification messages to iOS and Android devices using the notifications composer in the Firebase console.
 
 <img src="https://user-images.githubusercontent.com/7049570/60324038-43141d00-99b6-11e9-8e9b-6d0d6e7d2c54.png">
 
-Test on device
+Testing on device
 
 (1) Click **New Notification**
 
@@ -189,20 +189,20 @@ Example:
 
 <img src="https://user-images.githubusercontent.com/7049570/60324570-b8ccb880-99b7-11e9-9d08-3912873f7e33.png">
 
-(3) Click **Send text message** and add a FCM registration token
+(3) Click **Send text message** and add an FCM registration token
 
 Example:
 
 <img src="https://user-images.githubusercontent.com/7049570/60324045-46a7a400-99b6-11e9-8a7c-e4aa825f7688.png" width="400">
 
-(4) Click **test** and the specific device will receive the test notification.
+(4) Click **test** and the specified device will receive the test notification.
 
 Example: 
 
 <img src="https://user-images.githubusercontent.com/7049570/60324058-49a29480-99b6-11e9-9bc9-cd57268ed73c.png" width="250">
 
 
-Test on target apps
+Testing targeted apps
 
 (1) Click **New Notification**
 
@@ -214,7 +214,7 @@ Example:
 
 <img src="https://user-images.githubusercontent.com/7049570/60324046-46a7a400-99b6-11e9-8c43-5d297d1509ba.png">
 
-(4) Click **review** and target apps will receive the test notification
+(4) Click **review** and targeted apps will receive the test notification
 
 Example: 
 
@@ -222,13 +222,13 @@ Example:
 
 ---
 
-# 3. Firebase Cloud Function
+# 3. Firebase Cloud Functions
 
 [Cloud Functions for Firebase](https://firebase.google.com/docs/functions) let you automatically run backend code in response to events triggered by Firebase features and HTTPS requests.
 
-## 3.1 Zion-SKR-SDK firebase function
+## 3.1 Zion-SKR-SDK Firebase Function
 
-In Zion-SKR-SDK, function is triggered when get Realtime Datbase path: **/message/{pushId}** onWrite() event. First, it get the constants which are written to database, then uses receiver token to get device platform to compose and send different payload via FCM. After FCM send message successfully, delete the data which are written in database. Below is the flow of how Zion-SKR-SDK firebase function composes the message.
+Zion-SKR-SDK functions trigger when receiving a Realtime Database path: **/message/{pushId}** onWrite() event. The SDK retrieves content written to the database, then uses a receiver token to retrieve the device platform, as well as to compose and send appropriate payloads via FCM. After FCM successfully sends a message, data written to the database is deleted. The chart below illustrates the composition Zion-SKR-SDK Firebase messages.
 
 <img src="https://user-images.githubusercontent.com/7049570/60956825-25d83a80-a336-11e9-8553-e837dae9f8db.jpg">
 
@@ -243,13 +243,13 @@ There are [two types of message](https://firebase.google.com/docs/cloud-messagin
 |Notification messages    | Handled by the FCM SDK automatically.| 
 |Data messages            | Handled by the client app.| 
 
-In Zion-SKR-SDK, it also needs to send notification message on iOS device, because it can’t receive data message if app has been killed, so it need to show notification message to notify user.
+For iOS devices, it is important to send push notifications to wake up the app and notify users, as iOS restricts background apps.
 
-Note: MessageType *TYPE_CHECK_BACKUP_STATUS*, which is used to check the backup data status, it only needs to show badge on iOS device. MessageType *TYPE_REPORT_BACKUP_EXISTED*, which is used to notify friend to keep the backup, it would not show notification on iOS device.
+Note: MessageType *TYPE_CHECK_BACKUP_STATUS*, which is used to check the backup data status, only needs to show a badge on iOS devices. MessageType *TYPE_REPORT_BACKUP_EXISTED*, which is used to notify friend to keep the backup, would not show a notification on iOS devices.
 
 ## 3.2.2 Payload
 
-(1) Payload on Android device 
+(1) Payload on Android devices 
 
 ```javascript
 payload = { 
@@ -262,7 +262,7 @@ payload = {
 }; 
 ```
 
-(2) Payload on iOS device
+(2) Payload on iOS devices
 
 - MessageType is *TYPE_CHECK_BACKUP_STATUS*
 
@@ -312,9 +312,9 @@ payload = {
 }; 
 ```
 
-## 3.4 [Set up Node.js and the Firebase CLI](https://firebase.google.com/docs/functions/get-started#set-up-node.js-and-the-firebase-cli)
+## 3.4 [Setting up Node.js and the Firebase CLI](https://firebase.google.com/docs/functions/get-started#set-up-node.js-and-the-firebase-cli)
 
-Install the Firebase CLI via npm: 
+Installing the Firebase CLI via npm: 
 
 ```bash
 npm install -g firebase-tools 
@@ -323,9 +323,9 @@ Example:
 
 <img src="https://user-images.githubusercontent.com/7049570/60231403-ac6b3180-98cb-11e9-9ce2-c1cc15c34519.jpg" width="800">
 
-## 3.5 [Initialize Firebase SDK for Cloud Functions](https://firebase.google.com/docs/functions/get-started#initialize-firebase-sdk-for-cloud-functions)
+## 3.5 [Initializing Firebase SDK for Cloud Functions](https://firebase.google.com/docs/functions/get-started#initialize-firebase-sdk-for-cloud-functions)
 
-(1) Run **firebase login** to log in via the browser and authenticate the firebase tool
+(1) Run **firebase login** to log in via the browser and authenticate with the Firebase tool
 
 ```bash
 firebase login 
@@ -347,7 +347,7 @@ Example:
 
 (3) Firebase function project structure 
 
-After run init functions complete successfully, your project structure looks like this:
+After init functions complete successfully, your project structure should look like this:
 
 https://firebase.google.com/docs/functions/get-started#initialize-firebase-sdk-for-cloud-functions
 
@@ -370,11 +370,11 @@ myproject
                        # package.json) are installed
 ```
 
-## 3.6 Modify source in your Cloud Functions project
+## 3.6 Modifying source in your Cloud Functions project
 
 (1) Get Cloud Messaging Server key: 
 
-In Firebase console, click **Project setting** and select **Cloud Messaging** tab. Get the token value of **Server key** in **Project credentials** section.
+In the Firebase console, click **Project setting** and select **Cloud Messaging** tab. Get the token value of **Server key** in **Project credentials** section.
 
 | Name         | Description          |
 | :------------| :------------------- |
@@ -382,14 +382,14 @@ In Firebase console, click **Project setting** and select **Cloud Messaging** ta
 
 <img src="https://user-images.githubusercontent.com/7049570/60231416-b2611280-98cb-11e9-9f5a-6a8b7691f084.jpg">
 
-(2) Modify **index.js** file 
+(2) Modify **index.js**
 
-index.js file is in package_name/functions/index.js, copy to your function project and modify constant **SERVER_KEY** and **TITLE** value.
+index.js is in package_name/functions/index.js. Copy it to your function project and modify **SERVER_KEY** and **TITLE** value.
 
 | Name         | Description          |
 | :------------| :------------------- |
 | SERVER_KEY    | Obtain from Cloud Messaging Server key.| 
-| TITLE         | Your app's name. It is notification title, shows on iOS device.|
+| TITLE         | Your app name. Shown in the notification titles on iOS devices.|
 
 ```javascript
 ... 
@@ -409,7 +409,7 @@ const SERVER_KEY = "Please fill in your FCM Server key" // Line 25: Change to yo
 ...
 ```
 
-## 3.7 Deploy functions
+## 3.7 Deploying functions
 
 ```
 firebase deploy --only functions 
@@ -419,15 +419,15 @@ Example:
 
 <img src="https://user-images.githubusercontent.com/7049570/60231543-2f8c8780-98cc-11e9-92d0-e08e30aeeb06.jpg" width="800">
 
-After function deploy complete, you can see it in the **Firebase Functions dashboard** and **GCP Cloud Functions**. 
+After function deployment is complete, you can see them in the **Firebase Functions dashboard** and **GCP Cloud Functions**. 
 
-In Firebase console click **Functions** section on the left.
+In the Firebase console click **Functions** section on the left.
 <img src="https://user-images.githubusercontent.com/7049570/60231418-b2f9a900-98cb-11e9-8e5b-18a3761848b8.png" >
 
 In GCP, click **Navigation menu** on the left and choose **Cloud Functions**.
 <img src="https://user-images.githubusercontent.com/7049570/61447189-0cad3a80-a983-11e9-988e-24e6876d2b86.png" >
 
-## 3.8  How to test
+## 3.8  Testing
 
 The Cloud Functions shell provides an [interactive shell](https://firebase.google.com/docs/functions/local-shell) for invoking functions with test data. The shell supports all trigger types. 
 
@@ -435,22 +435,22 @@ First, [set up admin credentials for emulated functions](https://firebase.google
 
 (1) Open the [Service Accounts](https://console.cloud.google.com/iam-admin/serviceaccounts) pane of the Google Cloud Console.
 
-(2) Make sure that **firebase adminsdk** is selected, and use the options menu at right to select **Create key**. 
+(2) Make sure that **firebase adminsdk** is selected, and then click the context menu button on the right to select **Create key**. 
 <img src="https://user-images.githubusercontent.com/7049570/60231421-b2f9a900-98cb-11e9-884b-a43527db6a74.jpg" >
 
-(3) Select **JSON** for the key type, and click **Create**. 
+(3) Select **JSON** for the key type, and then click **Create**. 
 
 <img src="https://user-images.githubusercontent.com/7049570/60231422-b3923f80-98cb-11e9-8632-7420e5f5d349.png" width="500">
 
-(4) Set your Google default credentials to point to the downloaded key.
+(4) Set your default Google credentials to point to the downloaded key.
 
 ```bash
 $ export GOOGLE_APPLICATION_CREDENTIALS="path/to/key.json" 
 ```
 
-Then, use Cloud Functions shell to invoke function.
+Then, use the Cloud Functions shell to invoke functions.
 
-(1) Run the following shell with command.
+(1) Run the following shell command.
 ```bash
 firebase functions:shell 
 ```
@@ -459,7 +459,7 @@ Example:
 
 <img src="https://user-images.githubusercontent.com/7049570/60231423-b3923f80-98cb-11e9-8973-84a855b70b43.jpg" width="800">
 
-(2) Invoke Realtime database onWrite() function.
+(2) Invoking Realtime database onWrite() function.
 
 Copy the following code to invoke function:
 
@@ -473,9 +473,9 @@ Example:
 pushMessage({before: {}, after: {"key":"TEST","message":"This is for function test","messageType":4,"receiver":"eFyq-ByluZ4:APA91bGSYowntDV2rEZpHELIXjJlfukkp1WRBjWcOFAdcJOMia_cTHagrK4cVXNsvKo5UY6QFT2bUO9tXb_zlJBGa4PjIxjJjMMu32sqv2TweLGOvJViQGhA9da1W9JdrEPZVqyGhRP2","sender":"c1ERH5-ew3s:APA91bFq3mkGE4xmtBHjQUoW6Ik_waI99Yi_id9UVw_DjmZ-priK-vqFpeVxYI6PoYoqrOBASLiGIUzWVC0Ww0VUmKm5LVe-oTlDBHOvVlMRHqRJOzm5b8ezqcSaUeZgUR1PZ63sGybs"} })
 ```
 
-(3) Get the function test result.
+(3) Getting the function test result.
 
-Test Successfully example:
+Successful test example:
 
 ```
 > [Debug Message] This is for function test 
@@ -485,7 +485,7 @@ Test Successfully example:
 > Successfully sent message: [object Object] 
 ```
 
-Note: If you don’t set up the **admin credentials**, you will get following error message: 
+Note: If you don’t set up the **admin credentials**, you will get the following error message: 
 
 ```
 Error sending message: Error: Credential implementation provided to initializeApp() via the "credential" property failed to fetch a valid Google OAuth2 access token with the following error:
@@ -497,24 +497,23 @@ Error sending message: Error: Credential implementation provided to initializeAp
 
 [Firebase Realtime Database](https://firebase.google.com/docs/database) is a cloud-hosted database. Data is stored as JSON and synchronized in realtime to every connected client. 
 
-In Zion-SKR-SDK, Realtime Database is used to trigger function when wirte data to it. 
+In Zion-SKR-SDK, Realtime Database is used to trigger functions when written to. 
 
 ## 4.1 Create Realtime Database
 
-In firebase console, click **Database** section on the left. Find Realtime Database and click **Create databse**
+In the Firebase console, click the **Database** section on the left. Find Realtime Database and click **Create database**
 
 <img src="https://user-images.githubusercontent.com/7049570/60232819-5056dc00-98d0-11e9-8d5c-5fe9b2d0724c.png">
 
-Choose **Start in locked mode** and click **Enable** to create a realtime databse.
+Choose **Start in locked mode** and click **Enable** to create a realtime database.
 
 <img src="https://user-images.githubusercontent.com/7049570/60232820-5056dc00-98d0-11e9-978e-39acf3a8a732.png" width="800" >
 
 ## 4.2 Add rules
 
-Firebase Realtime Database [Rules](https://firebase.google.com/docs/database/security) determine who has read and write access to your database, how your data is 
-structured, and what indexes exist. 
+Firebase Realtime Database [Rules](https://firebase.google.com/docs/database/security) determine who has read and write access to your database, how your data is structured, and what indexes exist. 
 
-Realtime Database Rules have a JavaScript-like syntax and come in four rule types, and following are the types we have used.
+Realtime Database Rules have a JavaScript-like syntax and come in four rule types. Of those four, we have used the following:
 
 | Rule Types   | Description          |
 | :------------| :------------------- |
@@ -526,7 +525,7 @@ Select the **Rules** tab and change the rules for your database.
 
 <img src="https://user-images.githubusercontent.com/7049570/60233190-e63f3680-98d1-11e9-8f85-9719e81df8c3.png">
 
-It use *.validate* rule to prevent client write wrong or empty data to realtime database, copy following rules to your realtime database.
+The *.validate* rule is used to prevent clients writing invalid or empty data to a realtime database. Copy the following rules to your realtime database:
 
 ```javascript
 {
@@ -548,7 +547,7 @@ It use *.validate* rule to prevent client write wrong or empty data to realtime 
 }
 ```
 
-## 4.3 Zion-SKR-SDK data model in Realtime Database
+## 4.3 Zion-SKR-SDK data model in Realtime Databases
 
 All Firebase Realtime Database data is stored as JSON objects.
 
@@ -568,11 +567,11 @@ Zion-SKR-SDK data model:
 }
 ```
 
-## 4.4 How to test
+## 4.4 Testing
 
-Before publish the change of Realtime Database rules, you can use simulator to test.
+Before publishing changes to Realtime Database rules, test them with the simulator.
 
-Click **simulator**.
+Click **Simulator**.
 
 <img src="https://user-images.githubusercontent.com/7049570/60232822-5056dc00-98d0-11e9-9d7b-c9cb54edcc79.jpg">
 
@@ -582,7 +581,7 @@ Example:
 
 (2) Fill in **message** in **Location** field.
 
-(3) Copy the following data in Data (JSON).
+(3) Copy the following data to Data (JSON):
 
 Example data 1:
 
@@ -612,33 +611,33 @@ Example data 2:
 
 (4) click **run** to get simulation results.
 
-It shows **Simulated set allowed** if write successful, otherwise it shows **Simulated set denied**. You can click **Details** to get more information. 
+You will see **Simulated set allowed** if writes are successful, otherwise you will see **Simulated set denied**. You can click **Details** to get more information. 
 
-Write successful exmple: 
+Write successful example: 
 
 <img src="https://user-images.githubusercontent.com/7049570/60233192-e63f3680-98d1-11e9-8f7f-d49e2e3f5423.png" width="800" >
 
-Write failed exmple:
+Write failure example:
 
 <img src="https://user-images.githubusercontent.com/7049570/60233193-e63f3680-98d1-11e9-895e-1b1c13c12a65.png" width="800" >
 
 ---
 
-# 5. Firebase Dynamic link
+# 5. Firebase Dynamic links
 
-[Firebase dynamic links](https://firebase.google.com/docs/dynamic-links) are links that they can be taken directly to the linked content in your native app. If your app isn't yet installed, the user is sent to the Play Store or App Store to install your app (unless you specify otherwise), and your app opens.
+[Firebase dynamic links](https://firebase.google.com/docs/dynamic-links) are direct links to content in your native app. If your app isn't installed yet, the user is sent to the Play Store or App Store to install your app (unless you specify otherwise), and your app opens.
 
-In Zion-SKR-SDK, we use dynamic link to set up initial connect with firends. When user uses SKR to backup/restore wallet, it will create a firebase dynamic link and share it to friends via email or other social media apps if user clicks **Share invitation** button. When friends click the dynamic link, it will open the specify activity in Zion App, if Zion isn't installed, it will open Play Store or App Store page. Below is an example describe how Zion-SDK-SKR dynamic link work:
+In Zion-SKR-SDK, we use dynamic links for initial connections with trusted contacts. Using SKR will create Firebase dynamic links which can be shared with trusted contacts via email or other social media apps when the user taps the **Share invitation** button. When contacts click the dynamic link, it will open the specified activity in the Zion App. If Zion isn't installed, it will open the Play Store or App Store page. Below is an example of how Zion-SDK-SKR dynamic links work:
 
 <img src="https://user-images.githubusercontent.com/7049570/60958188-85374a00-a338-11e9-8ca5-1545f182712f.jpg">
 
-## 5.1 Set a domian for your Dynamic links
+## 5.1 Setting a domain for your Dynamic links
 
-In the Firebase console, click  **Dynamic Links** section on the left. Then, click **Get started** and fill in a domain name you want to use for your dynamic links. 
+In the Firebase console, click the **Dynamic Links** section on the left. Then, click **Get started** and fill in the domain name to use for your dynamic links. 
 
 <img src="https://user-images.githubusercontent.com/7049570/60233798-79796b80-98d4-11e9-85dc-4c37891c1316.png" width="800" >
 
-Note: You can use a domain you own or a free Google-provided domain.
+Note: You can use a domain your own, or a free Google-provided domain.
 
 Example:
 
@@ -646,9 +645,9 @@ Example:
 zionsdkdemo.page.link
 ```
 
-## 5.2 Set up the parameters in your app
+## 5.2 Setting app parameters
 
-You need to set up following parameters in **res/values/string.xml**.
+The following parameters must be set in **res/values/string.xml**.
 
 | Parameter name               | Description          |
 | :----------------------------| :------------------- |
@@ -674,9 +673,9 @@ Example:
 
 <string name="applink_appstore_id">1442810459</string> 
 ```
-## 5.3 Generate dynamic links
+## 5.3 Generating dynamic links
 
-After set up domain name in firebase console and parameters in strings.xml completely, you can generate your dynamic link when use Zion-SKR-SDK.
+After setting up domain name in the Firebase console and parameters in strings.xml, you can generate dynamic links with Zion-SKR-SDK.
 
 Example:
 
@@ -684,7 +683,7 @@ Example:
 https://zionsdkdemo.page.link/jnfofrTn26BQJD1v7
 ```
 
-## 5.4 How to test
+## 5.4 Testing dynamic links
 
 You can debug your link by adding the **d=1** parameter to your dynamic link.
 
@@ -694,7 +693,7 @@ Example:
 https://zionsdkdemo.page.link/jnfofrTn26BQJD1v7?d=1
 ```
 
-And you can preview your Dynamic Links' behavior on different platforms and configurations with an automatically-generated flowchart.
+You can preview Dynamic link behavior on different platforms and configurations with an auto-generated flowchart.
 
 Example:
 
@@ -704,57 +703,57 @@ Example:
 
 # 6. Google OAuth 2.0
 
-Google APIs use the [OAuth 2.0](https://developers.google.com/identity/protocols/OAuth2) protocol for authentication and authorization. In Zion-SKR-SDK, it uses Google Drive or OneDrive to backup trusted contacts file, so it needs to use OAuth 2.0 to access Google Drive API.
+Google APIs use [OAuth 2.0](https://developers.google.com/identity/protocols/OAuth2) for authentication and authorization. Zion-SKR-SDK uses Google Drive or OneDrive to back up the trusted contact list, with OAuth 2.0 used to access Google Drive API.
 
-Require providing the **SHA-1** of your signing certificate to create an OAuth2 client and API key for your app. Check if you have added **SHA-1 certificate fingerprints** in firebase project (it will create in GCP project automatically when you add it in firebase project). 
+Your signing certificate **SHA-1** hash is required to create an OAuth2 client and API key for your app. Check if you have added **SHA-1 certificate fingerprints** in your Firebase project. Adding fingerprints to Firebase will automatically create a GCP project.
 
-## 6.1 Set up Support email and Public-facing name in firebase project
-In firebase console, click **Project settings** and select **General** tab. And setting the value in **Public settings** section.
+## 6.1 Setting up Support email and Public-facing name in Firebase projects
+In the Firebase console, click **Project settings** and select the **General** tab. Set **Public settings** values as below.
 
 | Name               | Description                     |
 | :----------------------------| :------------------- |
-|Public-facing name| The name presented to users when they are shown any public instances of your project.| 
-|Support email | The email address presented to users when they are authenticating with Google.| 
+|Public-facing name| The name shown for any public instances of your project.| 
+|Support email | The email address used for authenticating with Google.| 
 
 <img src="https://user-images.githubusercontent.com/7049570/60245522-5a3c0780-98ef-11e9-886c-2cd932f2c7f3.jpg">
 
 Public-facing name shows on Zion-SKR-SDK demo app:
 
-<img src="https://user-images.githubusercontent.com/7049570/61505487-90ae0380-aa11-11e9-8346-29b3e2616f21.png" width="300">
+<img src="https://user-images.githubusercontent.com/7049570/61449807-4b91bf00-a988-11e9-9f2e-8528e6b27244.png" width="300">
 
 Support email shows on Zion-SKR-SDK demo app:
 
-<img src="https://user-images.githubusercontent.com/7049570/61505463-82f87e00-aa11-11e9-85c3-a38e073b5648.png" width="300">
+<img src="https://user-images.githubusercontent.com/7049570/61449808-4b91bf00-a988-11e9-9626-07ebc7b3a51f.png" width="300">
 
-## 6.2 Get parameters in GCP and Firebase console
+## 6.2 Getting parameters in GCP and Firebase console
 
-In Zion-SKR-SDK, you need to provide GoogleApiKey, GoogleClientId and GoogleClientSecret value, which are used for Google OAuth 2.0.
+Zion-SKR-SDK requires GoogleApiKey, GoogleClientId, and GoogleClientSecret values for use with Google OAuth 2.0.
 
-(1) GoogleApiKey: Obtained the value  from [Firebase Console](https://console.firebase.google.com/). 
+(1) GoogleApiKey: Obtained from the [Firebase Console](https://console.firebase.google.com/). 
 
- Click **Project settings** and select **General** tab, the **Web API Key** value is GoogleApiKey.
+ Click **Project settings**, and then select the **General** tab. The **Web API Key** value is the GoogleApiKey.
  
  <img src="https://user-images.githubusercontent.com/7049570/60245525-5ad49e00-98ef-11e9-9191-b840d40771a1.jpg">
 
-(2) GoogleClientId: The client ID for your application. Obtained the value from [API Console](https://console.developers.google.com/). 
+(2) GoogleClientId: The client ID for your application. Obtained from the [API Console](https://console.developers.google.com/). 
 
-In GCP, click **Navigation menu** on the left and choose **API & Services > Credentials**.
+In GCP, click **Navigation menu** on the left, and then click **API & Services > Credentials**.
 
-In **OAuth 2.0 client IDs** section, find **Web client (auto created by Google Service)**, the value of **Client ID** is GoogleClientId.
+In the **OAuth 2.0 client IDs**, find **Web client (auto created by Google Service)**. Use the **Client ID** as your GoogleClientId.
 
  <img src="https://user-images.githubusercontent.com/7049570/60245526-5ad49e00-98ef-11e9-95c8-be577ba5cfc8.jpg">
 
-(3) GoogleClientSecret: Obtained the value  from [API Console](https://console.developers.google.com/).
+(3) GoogleClientSecret: Obtained from [API Console](https://console.developers.google.com/).
 
-In GCP, click **Navigation menu** on the left and choose **API & Services > Credentials**.
+In GCP, click **Navigation menu** on the left, and then choose **API & Services > Credentials**.
 
-In **OAuth 2.0 client IDs** section, find **Web client (auto created by Google Service)** and click on it, then you can get the value of **Client secret**, which is GoogleClientSecret.
+In the **OAuth 2.0 client IDs** section, find and click **Web client (auto created by Google Service)**. Use the **Client secret** as your GoogleClientSecret.
 
  <img src="https://user-images.githubusercontent.com/7049570/60245527-5ad49e00-98ef-11e9-94de-d10b59211665.jpg">
 
-## 6.3 Set up parameters in your app
+## 6.3 Setting parameters in your app
 
-In Zion-SKR-SDK, you have to set up getGoogleApiKey(), getGoogleClientId() and getGoogleClientSecret() return value.
+Zion-SKR-SDK requires getGoogleApiKey(), getGoogleClientId(), and getGoogleClientSecret() return values to be set.
 
 Example:
 
@@ -789,21 +788,21 @@ ApiKeyAdapter apiKeyAdapter = new ApiKeyAdapter() {
 
 # 7. Microsoft OneDrive
 
-OneDrive API use OAuth 2.0 for authorization. In Zion-SKR-SDK, it uses Google Drive or OneDrive to backup trusted contacts file. It needs to read/write file on OneDrive if user choose to use Onedrive account. 
+The OneDrive API uses OAuth 2.0 for authorization. Zion-SKR-SDK uses Google Drive or OneDrive to save the trusted contact list. The SDK needs to read/write access to OneDrive if the user opts to use a OneDrive account. 
 
-## 7.1 Register your apps with Microsoft
+## 7.1 Registering your apps with Microsoft
 
-To use the OneDrive from the Microsoft Graph, you need to first [register your app](https://docs.microsoft.com/en-us/onedrive/developer/rest-api/getting-started/app-registration?view=odsp-graph-online#register-your-app-with-microsoft) and receive an Application ID to represent your application in API calls.
+To use OneDrive from Microsoft Graph, you need to [register your app](https://docs.microsoft.com/en-us/onedrive/developer/rest-api/getting-started/app-registration?view=odsp-graph-online#register-your-app-with-microsoft), which will provide an Application ID to represent your application in API calls.
 
 (1) Go to the [Microsoft Application Registration Portal](https://apps.dev.microsoft.com/?referrer=https%3A%2F%2Fdev.onedrive.com). Find **My applications** and click **Add an app**.
 
  <img src="https://user-images.githubusercontent.com/7049570/60254848-45686f80-9901-11e9-89d8-60f06f6cd2bd.png">
 
-(2) Fill in your app's name and click **Create application**.
+(2) Fill in your app name and click **Create application**.
 
  <img src="https://user-images.githubusercontent.com/7049570/60254851-46010600-9901-11e9-97e5-e7ed6485fb0e.png">
 
-(3) Add **Files.ReadWrite.AppFolder** pemission in **Delegated Permissions**, which is in **Microsoft Graph Permissions** section.
+(3) Under **Microsoft Graph Permissions**, add the **Files.ReadWrite.AppFolder** permission to **Delegated Permissions**.
 
 **Delegated permissions** are used by apps that have a signed-in user present.
 
@@ -819,17 +818,17 @@ Click **Add platform** and choose Native Application, it will generate **Custom 
 
 | Name               | Description                     |
 | :----------------------------| :------------------- |
-|Custom Redirect URIs| Used for redirect when authentication response are sent.| 
+|Custom Redirect URIs| Used for redirect when authentication responses are sent.| 
 
  <img src="https://user-images.githubusercontent.com/7049570/60254856-46010600-9901-11e9-8462-a8834c74dd07.jpg">
 
-(5) Click **save** at the bottom of page
+(5) Click **save** at the bottom of page.
 
-After you've completed these steps, an application ID is created for your app and displayed on your new app's properties page.
+After you've completed these steps, an application ID is created for your app and displayed on its properties page.
 
-## 7.2 Set up in your Android apps
+## 7.2 Setting up your Android apps
 
-(1) Add following code in **AndroidManifest.xml**.
+(1) Add the following code in **AndroidManifest.xml**.
 
 ```xml
     <uses-sdk
@@ -860,7 +859,7 @@ After you've completed these steps, an application ID is created for your app an
     </application>
 ```
 
-(2) Get client ID value for authorization.
+(2) Get the client ID value for authorization.
 
 You can get your application client id from [Microsoft Application Registration Portal](https://apps.dev.microsoft.com/#/appList).
 
@@ -870,7 +869,7 @@ You can get your application client id from [Microsoft Application Registration 
 
  <img src="https://user-images.githubusercontent.com/7049570/60254855-46010600-9901-11e9-9ebe-084b430faeaa.jpg">
 
-(3) Add client ID in your app.
+(3) Add the client ID to your app.
 
 Add client_Id and msalPrefix in **string.xml**.
 
